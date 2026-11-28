@@ -5,11 +5,14 @@ import { Dumbbell, Factory, GraduationCap, HardHat, Scissors, Stethoscope, Store
 import { cn } from "@/lib/utils";
 import { fadeUp, stagger } from "@/lib/motion";
 
-/** Giros de la demo. POR CONFIRMAR: textos finales y el link de cada giro. */
-export const GIROS: { clave: string; nombre: string; texto: string; icono: LucideIcon; tono: string }[] = [
-  { clave: "restaurante", nombre: "Restaurante", texto: "Menú con QR, pedidos y reservaciones.", icono: UtensilsCrossed, tono: "from-orange-400/25" },
-  { clave: "consultorio", nombre: "Consultorio", texto: "Citas en línea, recordatorios y expedientes.", icono: Stethoscope, tono: "from-ergon-sky/30" },
-  { clave: "barberia", nombre: "Barbería", texto: "Agenda por barbero y lealtad digital.", icono: Scissors, tono: "from-ergon-blue/25" },
+/**
+ * Giros de la demo (repo ergonsolutions-mx/Ergon-Demo).
+ * `listo`: la demo ya tiene ese giro. Los demás muestran "Próximamente" para no abrir otro giro por error.
+ */
+export const GIROS: { clave: string; nombre: string; texto: string; icono: LucideIcon; tono: string; listo?: boolean }[] = [
+  { clave: "restaurante", nombre: "Restaurante", texto: "Menú con QR, pedidos y reservaciones.", icono: UtensilsCrossed, tono: "from-orange-400/25", listo: true },
+  { clave: "consultorio", nombre: "Consultorio", texto: "Citas en línea, recordatorios y expedientes.", icono: Stethoscope, tono: "from-ergon-sky/30", listo: true },
+  { clave: "barberia", nombre: "Barbería", texto: "Agenda por barbero y lealtad digital.", icono: Scissors, tono: "from-ergon-blue/25", listo: true },
   { clave: "gimnasio", nombre: "Gimnasio", texto: "Membresías, cobros y registro de visitas.", icono: Dumbbell, tono: "from-emerald-400/25" },
   { clave: "tienda", nombre: "Tienda", texto: "Catálogo, inventario y ventas.", icono: Store, tono: "from-pink-400/20" },
   { clave: "escuela", nombre: "Escuela", texto: "Pagos, avisos a papás y control escolar.", icono: GraduationCap, tono: "from-violet-400/20" },
@@ -24,7 +27,7 @@ export function BentoDemos({ url }: { url: string | null }) {
     <m.ul className="grid auto-rows-[minmax(9.5rem,auto)] gap-3 sm:grid-cols-2 lg:grid-cols-4" variants={stagger(0.025)} initial="oculto" animate="visible">
       {GIROS.map((g, i) => {
         const grande = i === 0;
-        const href = url ? `${url}${url.includes("?") ? "&" : "?"}giro=${g.clave}` : null;
+        const href = url && g.listo ? `${url}${url.includes("?") ? "&" : "?"}giro=${g.clave}` : null;
         return (
           <m.li key={g.clave} variants={fadeUp} className={cn(grande && "lg:col-span-2 lg:row-span-2")}>
             <div
