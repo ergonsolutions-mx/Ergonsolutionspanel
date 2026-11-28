@@ -14,6 +14,7 @@ export const TABLAS_BITACORA: Record<string, string> = {
   canales_config: "Canal",
   demos: "Demo",
   movimientos: "Movimiento de finanzas",
+  anotaciones: "Anotación",
   recurrentes: "Recurrente de finanzas",
   perfiles: "Perfil",
   cuenta: "Cuenta",

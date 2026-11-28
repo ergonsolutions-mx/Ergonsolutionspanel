@@ -4,6 +4,7 @@ import { fechaLarga } from "@/lib/utils";
 import { inicioSimple } from "@/lib/inicio";
 import { QuickActions } from "@/components/inicio/quick-actions";
 import { PendientesHoy, ResumenSecciones, TrabajosEnCurso } from "@/components/inicio/inicio-simple";
+import { Anotaciones } from "@/components/inicio/anotaciones";
 
 export const metadata: Metadata = { title: "Inicio" };
 
@@ -17,7 +18,7 @@ function saludo() {
 export default async function InicioPage() {
   const usuario = await obtenerUsuario();
   const nombre = usuario.nombre.split(" ")[0];
-  const { resumen, pendientes, trabajos } = await inicioSimple(usuario.id);
+  const { resumen, pendientes, trabajos, anotaciones } = await inicioSimple(usuario.id);
 
   return (
     <div className="space-y-4 md:space-y-5">
@@ -33,8 +34,11 @@ export default async function InicioPage() {
 
       <ResumenSecciones r={resumen} />
 
-      <div className="grid grid-cols-1 gap-4 lg:grid-cols-[1fr_1.15fr]">
-        <PendientesHoy items={pendientes} />
+      <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-[1fr_1.15fr]">
+        <div className="flex min-w-0 flex-col gap-4">
+          <PendientesHoy items={pendientes} />
+          <Anotaciones notas={anotaciones} yo={{ nombre: usuario.nombre, color: usuario.color }} />
+        </div>
         <TrabajosEnCurso trabajos={trabajos} />
       </div>
     </div>

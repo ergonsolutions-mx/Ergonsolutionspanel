@@ -71,6 +71,14 @@ export type PendienteHoy = {
   urgente: boolean;
 };
 
+export type Anotacion = {
+  id: string;
+  texto: string;
+  fecha: string | null;
+  hecho: boolean;
+  autor: { nombre: string; color: string } | null;
+};
+
 export type TrabajoEnCurso = {
   id: string;
   nombre: string;
@@ -84,12 +92,12 @@ export type TrabajoEnCurso = {
 };
 
 /** Todo lo del Inicio en una sola ida a la base (consultas en paralelo). */
-export async function inicioSimple(yoId: string): Promise<{ resumen: ResumenInicio; pendientes: PendienteHoy[]; trabajos: TrabajoEnCurso[] }> {
+export async function inicioSimple(yoId: string): Promise<{ resumen: ResumenInicio; pendientes: PendienteHoy[]; trabajos: TrabajoEnCurso[]; anotaciones: Anotacion[] }> {
   const supabase = await crearClienteServidor();
   const hoy = hoyISO();
   const mes = hoy.slice(0, 7);
   const volver = encodeURIComponent("/inicio");
-  const [c, agenda, tareas, proyectos, perfiles, pagados, pendientesFin] = await Promise.all([
+  const [c, agenda, tareas, proyectos, perfiles, pagados, pendientesFin, notas] = await Promise.all([
     contadores(yoId),
     obtenerAgenda({ desde: hoy, hasta: sumarDias(hoy, 7), de: "todos", yoId }),
     supabase
@@ -108,6 +116,8 @@ export async function inicioSimple(yoId: string): Promise<{ resumen: ResumenInic
     supabase.from("perfiles").select("usuario_id, nombre, color"),
     supabase.from("movimientos").select("tipo, total").eq("estado", "pagado").gte("pagado_en", `${mes}-01`).lt("pagado_en", sumarMeses(`${mes}-01`, 1)),
     supabase.from("movimientos").select("id, tipo, concepto, contraparte, total, vence").eq("estado", "pendiente").order("vence", { ascending: true, nullsFirst: false }).limit(100),
+    // Anotaciones: las pendientes primero (con fecha antes que sin fecha), luego las hechas recientes.
+    supabase.from("anotaciones").select("id, texto, fecha, hecho, creado_por, creado_en").order("hecho").order("fecha", { ascending: true, nullsFirst: false }).order("creado_en", { ascending: false }).limit(60),
   ]);
   const perfil = new Map((perfiles.data ?? []).map((p) => [p.usuario_id, p]));
   const pesos = new Intl.NumberFormat("es-MX", { style: "currency", currency: "MXN", maximumFractionDigits: 0 });
@@ -193,5 +203,10 @@ export async function inicioSimple(yoId: string): Promise<{ resumen: ResumenInic
     };
   });
 
-  return { resumen, pendientes, trabajos };
+  const anotaciones: Anotacion[] = (notas.data ?? []).map((n) => {
+    const a = n.creado_por ? perfil.get(n.creado_por) : null;
+    return { id: n.id, texto: n.texto, fecha: n.fecha, hecho: n.hecho, autor: a ? { nombre: a.nombre, color: a.color } : null };
+  });
+
+  return { resumen, pendientes, trabajos, anotaciones };
 }
