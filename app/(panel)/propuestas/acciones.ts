@@ -1,7 +1,7 @@
 "use server";
 
 import { redirect } from "next/navigation";
-import { refresh } from "next/cache";
+import { refresh, revalidatePath } from "next/cache";
 import { obtenerUsuario } from "@/lib/auth";
 import { crearClienteServidor } from "@/lib/supabase/server";
 import { NOMBRE_VARIANTE, type NombreVariante } from "@/lib/catalogo-tipos";
@@ -133,6 +133,7 @@ export async function eliminarPropuesta(id: string) {
     const supabase = await crearClienteServidor();
     await supabase.from("propuestas").delete().eq("id", id);
   }
+  revalidatePath("/propuestas");
   redirect("/propuestas");
 }
 

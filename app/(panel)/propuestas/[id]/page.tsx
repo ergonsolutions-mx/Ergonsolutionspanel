@@ -12,9 +12,10 @@ import { EtiquetaEstadoPropuesta } from "@/components/propuestas/etiqueta-estado
 import { FormularioProspecto } from "@/components/propuestas/formulario-prospecto";
 import { EditorConceptos } from "@/components/propuestas/conceptos";
 import { PanelAcciones } from "@/components/propuestas/panel-acciones";
-import { actualizarPropuesta } from "../acciones";
+import { actualizarPropuesta, eliminarPropuesta } from "../acciones";
 import { paraCliente } from "@/lib/propuestas-tipos";
 import { Stepper } from "@/components/ui/stepper";
+import { BotonEliminar } from "@/components/ui/boton-eliminar";
 import { Button } from "@/components/ui/button";
 import { Factura } from "@/components/propuestas/factura";
 import { InterruptorIva } from "@/components/propuestas/interruptor-iva";
@@ -69,6 +70,15 @@ export default async function PropuestaPage({ params, searchParams }: PageProps<
         <span className="text-sm text-muted-foreground">
           {p.prospecto_nombre}
           {p.prospecto_negocio ? ` · ${p.prospecto_negocio}` : ""}
+        </span>
+        {/* Borrar está siempre a la mano, en cualquier paso. */}
+        <span className="ml-auto">
+          <BotonEliminar
+            accion={eliminarPropuesta.bind(null, p.id)}
+            texto="Eliminar"
+            pregunta="¿Eliminar esta propuesta?"
+            detalle="Se borra con todos sus conceptos y el link del cliente deja de funcionar. No se puede deshacer."
+          />
         </span>
       </div>
 
