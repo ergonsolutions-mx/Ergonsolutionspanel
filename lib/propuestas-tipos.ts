@@ -69,9 +69,11 @@ export type PropuestaParaCliente = {
   con_iva: boolean;
   creado_en: string;
   conceptos: { titulo: string; descripcion: string | null; cantidad: number; precio_instalacion: number | null; precio_mensual: number | null }[];
+  /** Prototipo ligado: la demo con la cara del prospecto. */
+  prototipo: { nombre: string; url: string } | null;
 };
 
-export function paraCliente(p: Propuesta, conceptos: Concepto[]): PropuestaParaCliente {
+export function paraCliente(p: Propuesta, conceptos: Concepto[], prototipo: PropuestaParaCliente["prototipo"] = null): PropuestaParaCliente {
   return {
     folio: p.folio,
     prospecto_nombre: p.prospecto_nombre,
@@ -91,6 +93,7 @@ export function paraCliente(p: Propuesta, conceptos: Concepto[]): PropuestaParaC
       precio_instalacion: c.precio_instalacion === null ? null : Number(c.precio_instalacion),
       precio_mensual: c.precio_mensual === null ? null : Number(c.precio_mensual),
     })),
+    prototipo,
   };
 }
 

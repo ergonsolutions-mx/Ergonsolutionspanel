@@ -7,6 +7,7 @@ import { esMiembroConSesion, obtenerPropuestaPublica } from "@/lib/propuestas";
 import type { PropuestaParaCliente } from "@/lib/propuestas-tipos";
 import { Factura } from "@/components/propuestas/factura";
 import { BotonAceptar } from "./aceptar";
+import { TarjetaPrototipo } from "@/components/propuestas/tarjeta-prototipo";
 
 export const metadata: Metadata = {
   title: "Propuesta",
@@ -84,6 +85,8 @@ function Contenido({ p, token, estado }: { p: PropuestaParaCliente; token: strin
           <p className="whitespace-pre-line leading-relaxed">{p.solucion}</p>
         </section>
       ) : null}
+
+      {p.prototipo ? <TarjetaPrototipo prototipo={p.prototipo} /> : null}
 
       <section>
         <h2 className="mb-2 text-sm font-black uppercase tracking-wide text-ergon-blue">Inversión</h2>

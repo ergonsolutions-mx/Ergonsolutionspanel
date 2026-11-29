@@ -13,6 +13,7 @@ export const TABLAS_BITACORA: Record<string, string> = {
   mensajes: "Mensaje",
   canales_config: "Canal",
   demos: "Demo",
+  prototipos: "Prototipo",
   movimientos: "Movimiento de finanzas",
   anotaciones: "Anotación",
   recurrentes: "Recurrente de finanzas",

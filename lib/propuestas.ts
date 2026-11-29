@@ -73,7 +73,7 @@ export async function obtenerPropuestaPublica(token: string, marcarVista: boolea
   const supabase = await crearClienteServidor();
   const { data, error } = await supabase.rpc("propuesta_publica", { p_token: token, p_marcar_vista: marcarVista });
   if (error || !data) return { estado: "no_existe" };
-  const r = data as { estado: string; folio?: string; propuesta?: Record<string, unknown>; conceptos?: Record<string, unknown>[] };
+  const r = data as { estado: string; folio?: string; propuesta?: Record<string, unknown>; conceptos?: Record<string, unknown>[]; prototipo?: { nombre?: unknown; url?: unknown } | null };
   if (r.estado === "vencida") return { estado: "vencida", folio: String(r.folio ?? "") };
   if (r.estado !== "ok" || !r.propuesta) return { estado: "no_existe" };
   const p = r.propuesta;
@@ -99,6 +99,10 @@ export async function obtenerPropuestaPublica(token: string, marcarVista: boolea
         precio_instalacion: numero(c.precio_instalacion),
         precio_mensual: numero(c.precio_mensual),
       })),
+      prototipo:
+        r.prototipo && typeof r.prototipo.url === "string" && r.prototipo.url.startsWith("https://")
+          ? { nombre: String(r.prototipo.nombre ?? ""), url: r.prototipo.url }
+          : null,
     },
   };
 }
