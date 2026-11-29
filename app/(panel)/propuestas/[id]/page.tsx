@@ -20,6 +20,9 @@ import { Button } from "@/components/ui/button";
 import { Factura } from "@/components/propuestas/factura";
 import { InterruptorIva } from "@/components/propuestas/interruptor-iva";
 import { ArrowRight } from "lucide-react";
+import { obtenerPrototipos } from "@/lib/prototipos";
+import { SelectorPrototipo } from "@/components/propuestas/selector-prototipo";
+import { TarjetaPrototipo } from "@/components/propuestas/tarjeta-prototipo";
 
 const PASOS = [
   { valor: "cliente", nombre: "Cliente" },
@@ -34,9 +37,12 @@ export const metadata: Metadata = { title: "Propuesta" };
 export default async function PropuestaPage({ params, searchParams }: PageProps<"/propuestas/[id]">) {
   await obtenerUsuario();
   const [{ id }, sp] = await Promise.all([params, searchParams]);
-  const [datos, servicios] = await Promise.all([obtenerPropuesta(id), obtenerServicios()]);
+  const [datos, servicios, prototipos] = await Promise.all([obtenerPropuesta(id), obtenerServicios(), obtenerPrototipos()]);
   if (!datos) notFound();
   const { propuesta: p, conceptos } = datos;
+  // Prototipos que se pueden ligar: los activos y el que ya esté ligado a esta propuesta.
+  const ligables = prototipos.filter((x) => x.estado === "activo" || x.propuesta_id === p.id);
+  const ligado = prototipos.find((x) => x.propuesta_id === p.id && x.estado === "activo");
   const hoy = hoyISO();
 
   // Textos de vigencia calculados aquí (hora CDMX) para no depender del reloj del navegador.
@@ -117,8 +123,10 @@ export default async function PropuestaPage({ params, searchParams }: PageProps<
               Revisión
             </h2>
             <InterruptorIva id={p.id} conIva={p.con_iva} />
+            <SelectorPrototipo propuestaId={p.id} prototipos={ligables} />
+            {ligado ? <TarjetaPrototipo prototipo={{ nombre: ligado.nombre, url: ligado.url }} /> : null}
             {conceptos.length ? (
-              <Factura p={paraCliente(p, conceptos)} />
+              <Factura p={paraCliente(p, conceptos, ligado ? { nombre: ligado.nombre, url: ligado.url } : null)} />
             ) : (
               <p className="rounded-[1.25rem] border border-dashed p-6 text-center text-sm text-muted-foreground">Agrega servicios en el paso anterior.</p>
             )}

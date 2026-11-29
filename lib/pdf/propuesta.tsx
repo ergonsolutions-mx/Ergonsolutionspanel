@@ -1,6 +1,6 @@
 import "server-only";
 import path from "node:path";
-import { Document, Font, Image as ImagenPdf, Page, StyleSheet, Text, View, renderToBuffer } from "@react-pdf/renderer";
+import { Document, Font, Image as ImagenPdf, Link, Page, StyleSheet, Text, View, renderToBuffer } from "@react-pdf/renderer";
 import { conIva, type PropuestaParaCliente } from "@/lib/propuestas-tipos";
 import { LOCALE, ZONA_HORARIA } from "@/lib/utils";
 
@@ -64,6 +64,10 @@ const s = StyleSheet.create({
   seccion: { marginTop: 20 },
   tituloSeccion: { fontSize: 11, fontWeight: 900, color: MARCA.azul, letterSpacing: 0.5, marginBottom: 6 },
   parrafo: { fontSize: 10, lineHeight: 1.5 },
+  prototipo: { marginTop: 20, padding: 14, borderRadius: 6, backgroundColor: MARCA.navy },
+  prototipoTitulo: { color: MARCA.cielo, fontSize: 9, fontWeight: 900, letterSpacing: 0.5 },
+  prototipoTexto: { color: "#FFFFFF", fontSize: 10, marginTop: 4, lineHeight: 1.4 },
+  prototipoLink: { color: "#FFFFFF", fontSize: 10, fontWeight: 700, marginTop: 6, textDecoration: "underline" },
   tabla: { marginTop: 8, borderWidth: 1, borderColor: MARCA.borde, borderRadius: 4 },
   filaEncabezado: { flexDirection: "row", backgroundColor: MARCA.navy, paddingVertical: 7, paddingHorizontal: 10 },
   celdaEncabezado: { color: "#FFFFFF", fontSize: 8, fontWeight: 700, letterSpacing: 0.5 },
@@ -150,6 +154,18 @@ export function DocumentoPropuesta({ p }: { p: PropuestaParaCliente }) {
             <View style={s.seccion}>
               <Text style={s.tituloSeccion}>LO QUE PROPONEMOS</Text>
               <Text style={s.parrafo}>{p.solucion}</Text>
+            </View>
+          ) : null}
+
+          {p.prototipo ? (
+            <View style={s.prototipo} wrap={false}>
+              <Text style={s.prototipoTitulo}>PRUÉBALO FUNCIONANDO</Text>
+              <Text style={s.prototipoTexto}>
+                Preparamos un prototipo de {p.prototipo.nombre}. Ábrelo en tu celular: así lo verían tus clientes y así lo usarías tú.
+              </Text>
+              <Link src={p.prototipo.url} style={s.prototipoLink}>
+                {p.prototipo.url.replace(/^https:\/\//, "")}
+              </Link>
             </View>
           ) : null}
 
