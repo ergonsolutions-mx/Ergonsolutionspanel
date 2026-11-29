@@ -13,12 +13,12 @@ export const GIROS: { clave: string; nombre: string; texto: string; icono: Lucid
   { clave: "restaurante", nombre: "Restaurante", texto: "Menú con QR, pedidos y reservaciones.", icono: UtensilsCrossed, tono: "from-orange-400/25", listo: true },
   { clave: "consultorio", nombre: "Consultorio", texto: "Citas en línea, recordatorios y expedientes.", icono: Stethoscope, tono: "from-ergon-sky/30", listo: true },
   { clave: "barberia", nombre: "Barbería", texto: "Agenda por barbero y lealtad digital.", icono: Scissors, tono: "from-ergon-blue/25", listo: true },
-  { clave: "gimnasio", nombre: "Gimnasio", texto: "Membresías, cobros y registro de visitas.", icono: Dumbbell, tono: "from-emerald-400/25" },
-  { clave: "tienda", nombre: "Tienda", texto: "Catálogo, inventario y ventas.", icono: Store, tono: "from-pink-400/20" },
-  { clave: "escuela", nombre: "Escuela", texto: "Pagos, avisos a papás y control escolar.", icono: GraduationCap, tono: "from-violet-400/20" },
-  { clave: "distribuidora", nombre: "Distribuidora", texto: "Pedidos de clientes, rutas y cobranza.", icono: Truck, tono: "from-amber-400/25" },
-  { clave: "manufactura", nombre: "Manufactura", texto: "Órdenes de producción y tableros.", icono: Factory, tono: "from-slate-400/25" },
-  { clave: "constructora", nombre: "Constructora", texto: "Obras, avances y reportes al cliente.", icono: HardHat, tono: "from-yellow-400/25" },
+  { clave: "gimnasio", nombre: "Gimnasio", texto: "Clases con cupo, mensualidades y socios.", icono: Dumbbell, tono: "from-emerald-400/25", listo: true },
+  { clave: "tienda", nombre: "Tienda", texto: "Catálogo, apartados y tarjeta de puntos.", icono: Store, tono: "from-pink-400/20", listo: true },
+  { clave: "escuela", nombre: "Escuela", texto: "Colegiaturas, clases muestra y alumnos con tutor.", icono: GraduationCap, tono: "from-violet-400/20", listo: true },
+  { clave: "distribuidora", nombre: "Distribuidora", texto: "Pedidos de mayoreo, visitas y crédito a clientes.", icono: Truck, tono: "from-amber-400/25", listo: true },
+  { clave: "manufactura", nombre: "Manufactura", texto: "Órdenes, checklist de turno y tableros.", icono: Factory, tono: "from-slate-400/25", listo: true },
+  { clave: "constructora", nombre: "Constructora", texto: "Visitas de obra, cobros por avance y reporte con fotos.", icono: HardHat, tono: "from-yellow-400/25", listo: true },
 ];
 
 /** Lanzador en cuadrícula tipo bento: una tarjeta por giro. */
