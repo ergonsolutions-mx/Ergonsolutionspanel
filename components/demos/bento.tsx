@@ -18,26 +18,22 @@ export const GIROS: { clave: string; nombre: string; texto: string; icono: Lucid
   { clave: "constructora", nombre: "Constructora", texto: "Obras, avances y reportes al cliente.", icono: HardHat, tono: "from-yellow-400/25" },
 ];
 
-/** Lanzador en cuadrícula tipo bento: una tarjeta por giro. */
+/** Lanzador en cuadrícula pareja: una tarjeta por giro, todas del mismo tamaño y en orden. */
 export function BentoDemos({ url }: { url: string | null }) {
   return (
-    <m.ul className="grid auto-rows-[minmax(9.5rem,auto)] gap-3 sm:grid-cols-2 lg:grid-cols-4" variants={stagger(0.025)} initial="oculto" animate="visible">
-      {GIROS.map((g, i) => {
-        const grande = i === 0;
+    <m.ul className="grid auto-rows-fr gap-3 sm:grid-cols-2 lg:grid-cols-3" variants={stagger(0.025)} initial="oculto" animate="visible">
+      {GIROS.map((g) => {
         const href = url ? `${url}${url.includes("?") ? "&" : "?"}giro=${g.clave}` : null;
         return (
-          <m.li key={g.clave} variants={fadeUp} className={cn(grande && "lg:col-span-2 lg:row-span-2")}>
+          <m.li key={g.clave} variants={fadeUp}>
             <div
-              className={cn(
-                "tarjeta-viva group relative flex h-full flex-col overflow-hidden rounded-[1.5rem] border border-white/70 bg-card p-5 shadow-sm",
-                grande && "lg:p-7",
-              )}
+              className="tarjeta-viva group relative flex h-full flex-col overflow-hidden rounded-[1.5rem] border border-white/70 bg-card p-5 shadow-sm"
             >
               <div className={cn("pointer-events-none absolute -right-10 -top-10 size-44 rounded-full bg-gradient-to-br to-transparent opacity-70 blur-2xl transition-opacity group-hover:opacity-100", g.tono)} aria-hidden />
-              <span className={cn("relative grid place-items-center rounded-2xl bg-ergon-navy text-ergon-sky shadow-sm transition-transform group-hover:-rotate-6 group-hover:scale-105", grande ? "size-14" : "size-11")}>
-                <g.icono className={grande ? "size-7" : "size-5"} aria-hidden />
+              <span className="relative grid size-11 place-items-center rounded-2xl bg-ergon-navy text-ergon-sky shadow-sm transition-transform group-hover:-rotate-6 group-hover:scale-105">
+                <g.icono className="size-5" aria-hidden />
               </span>
-              <h2 className={cn("relative mt-4 font-black text-ergon-navy", grande ? "text-2xl" : "text-lg")}>{g.nombre}</h2>
+              <h2 className="relative mt-4 text-lg font-black text-ergon-navy">{g.nombre}</h2>
               <p className="relative mt-1 text-sm text-muted-foreground">{g.texto}</p>
               <div className="relative mt-auto pt-4">
                 {href ? (
